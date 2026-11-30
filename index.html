@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f3" />
+    <meta name="description" content="Учёт работы склада — каталог товаров" />
+    <title>Учёт работы склада</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./local.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <p class="session-check" id="session-check" role="status">Проверяем сессию…</p>
+    <div class="app-shell" hidden>
+      <aside class="sidebar" aria-label="Основная навигация">
+        <a class="brand" href="#catalog" aria-label="Учёт работы склада — главная">
+          <span class="brand-mark" aria-hidden="true"><i></i><b></b><em></em></span>
+          <span>Учёт работы<br />склада</span>
+        </a>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#catalog" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Главная</span>
+          </a>
+        </nav>
+      </aside>
+
+      <main class="main-area" id="catalog">
+        <header class="topbar">
+          <span class="topbar-caption">Система складского учёта</span>
+          <div class="account-controls"><button class="profile-button" id="account-button" type="button" disabled aria-label="Аккаунт">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+            <span class="profile-label">Войти</span>
+          </button>
+          <button class="logout-button" id="logout-button" type="button">Выйти</button></div>
+        </header>
+
+        <section class="page-content" aria-labelledby="page-title">
+          <div class="page-heading">
+            <div><p class="eyebrow">СКЛАДСКОЙ УЧЁТ</p><h1 id="page-title">Главная</h1><p class="page-subtitle">Каталог товаров</p></div>
+          </div>
+
+          <section class="metrics-grid" aria-label="Обзор складских запасов" aria-live="polite">
+            <article class="metric-card"><span class="metric-icon" aria-hidden="true">▧</span><div><h2>Всего товаров</h2><p id="total-count">—</p></div></article>
+            <article class="metric-card metric-value"><span class="metric-icon" aria-hidden="true">₽</span><div><h2>Общая стоимость товаров</h2><p id="total-price">—</p></div></article>
+          </section>
+          <p class="load-message" id="metrics-message" role="status"></p>
+
+          <section class="catalog-panel" aria-labelledby="catalog-title">
+            <p class="load-message" id="warehouse-message" role="status"></p>
+            <div class="panel-heading"><div><h2 id="catalog-title">Каталог товаров</h2><p class="panel-hint">Основная информация о товарах</p></div>
+              <div class="warehouse-picker" id="warehouse-picker">
+                <button class="warehouse-trigger" id="warehouse-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="warehouse-options">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+                  <span id="warehouse-selection">Все склады</span>
+                  <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="warehouse-options" id="warehouse-options" role="listbox" aria-label="Выберите склад" hidden></div>
+              </div>
+            </div>
+            <label class="search-field" for="product-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="product-search" type="search" placeholder="Поиск по названию товара…" aria-label="Поиск по названию товара" /></label>
+            <div class="load-message" id="catalog-message" role="status" aria-live="polite"></div>
+            <div class="table-wrap" id="catalog-table" aria-busy="false">
+              <table>
+                <thead><tr><th scope="col">Название</th><th scope="col">Артикул</th><th scope="col">Цена</th><th scope="col">Количество</th><th scope="col">Склад</th></tr></thead>
+                <tbody id="product-list"></tbody>
+              </table>
+            </div>
+            <div class="panel-footer"><span id="product-count" aria-live="polite"></span><nav class="pagination" aria-label="Страницы каталога"><button id="previous-page" type="button" disabled aria-label="Предыдущая страница">←</button><span id="page-label">Страница 1</span><button id="next-page" type="button" disabled aria-label="Следующая страница">→</button></nav></div>
+          </section>
+          <button class="retry-button" id="reload-data" type="button">Обновить данные</button>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+      <div class="dialog-mark" aria-hidden="true"><span class="brand-mark"><i></i><b></b><em></em></span></div>
+      <p class="eyebrow">УЧЁТ РАБОТЫ СКЛАДА</p>
+      <h2 id="auth-title">Вход в систему</h2>
+      <p class="auth-description" id="auth-description">Введите данные своей учётной записи.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Выберите действие">
+        <button class="auth-tab selected" id="login-tab" type="button" role="tab" aria-selected="true">Войти</button>
+        <button class="auth-tab" id="register-tab" type="button" role="tab" aria-selected="false">Регистрация</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label class="field-label" for="email">Электронная почта</label>
+        <input class="text-input" id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required />
+        <label class="field-label" for="password">Пароль</label>
+        <div class="password-wrap"><input class="text-input" id="password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="Не менее 8 символов" required /><button class="password-toggle" id="password-toggle" type="button" aria-label="Показать пароль">Показать</button></div>
+        <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+        <button class="submit-button" id="submit-auth" type="submit">Войти</button>
+      </form>
+      <p class="auth-note">Аккаунт хранится только в этом браузере. После регистрации появится пример каталога.</p>
+    </dialog>
+  </body>
+</html>
